@@ -39,6 +39,30 @@ export const getUiNamecardIconPath = (value: string) => `https://api.lunaris.moe
 export const getUiNamecardPath = (value: string) => `https://api.lunaris.moe/data/assets/namecardalpha/${value}.png`;
 export const getUiItemIconPath = (itemId: number) => `https://api.lunaris.moe/data/assets/items/UI_ItemIcon_${itemId}.png`;
 
+export const getWikiImagePath = (value: string) => `https://genshin-impact.fandom.com/wiki/Special:FilePath/${value}`;
+
+// Special:FilePath is behind a Cloudflare challenge, but api.php and the static CDN are not
+export const getWikiImageUrlAsync = async (fileName: string): Promise<string | undefined> => {
+  const params = new URLSearchParams({
+    action: "query",
+    titles: `File:${fileName}`,
+    prop: "imageinfo",
+    iiprop: "url",
+    format: "json"
+  })
+  try {
+    const response = await fetch(`https://genshin-impact.fandom.com/api.php?${params}`)
+    if (!response.ok) return undefined
+    const data = await response.json()
+    const pages = Object.values<{ imageinfo?: { url: string }[] }>(data?.query?.pages ?? {})
+    const url = pages[0]?.imageinfo?.[0]?.url
+    // drop the cache-buster query so it matches next/image remotePatterns
+    return url ? url.split("?")[0] : undefined
+  } catch {
+    return undefined
+  }
+}
+
 export const getAllCharacters = async () =>
   fetchData<Character[]>(`${baseUrl + charactersUrl}?${getAllParameters}`)
 

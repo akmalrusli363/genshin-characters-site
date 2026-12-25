@@ -12,6 +12,7 @@ module.exports = {
       new URL('https://enka.network/ui/**'),
       new URL('https://upload-os-bbs.mihoyo.com/**'),
       new URL('https://api.lunaris.moe/data/assets/**/**'),
+      new URL('https://genshin-impact.fandom.com/wiki/Special:FilePath/**/**'),
     ],
   },
 }

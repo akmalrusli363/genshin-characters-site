@@ -45,7 +45,7 @@ function ConstellationCard({ constellation }: { constellation: ConstellationDeta
       <div className="w-4rem justify-center content-center self-center gap-2">
         <p className="text-xl md:text-2xl font-semibold text-center">{constellation.level}</p>
       </div>
-      <div className="flex flex-1/9 grow-0 flex-col shrink-0 break-words break-all justify-center gap-2">
+      <div className="flex flex-1/9 grow-0 flex-col shrink-0 wrap-break-word break-all justify-center gap-2">
         {constellation.imagePath && <Image
           src={constellation.imagePath ? getUiIconPath(constellation.imagePath) : "/assets/Icon_Unknown.png"}
           alt={constellation.name ? constellation.name : "No constellation image"}

@@ -1,4 +1,4 @@
-import { getAllElements, getCharacterByName, getCharacterStatsByName, getConstellationsByCharaName, getTalentsByCharacterName, getUiIconPath } from "@/app/api/constants";
+import { getAllElements, getCharacterByName, getCharacterStatsByName, getConstellationsByCharaName, getTalentsByCharacterName, getUiIconPath, getWikiImageUrlAsync } from "@/app/api/constants";
 import { ElementalProvider } from "@/app/element-context";
 import CharacterDetailPage from "@/app/[character]/character-detail-page";
 import { fromSlug, normalizeSlug } from "@/app/utils/slugify";
@@ -90,7 +90,10 @@ async function CharacterConstellationSection(
     return null;
   }
   const constellationData = mapToConstellationData(constellationResponse);
-  const constellationImagePath = await checkForAvailableLinkAsync(getUiIconPath(constellationData.imagePath)) ? getUiIconPath(constellationData.imagePath) : undefined;
+
+  const constellationShapeFileName = characterData.constellation ? characterData.constellation.replaceAll(' ', '_') + '_Shape.png' : undefined;
+  const constellationImagePath = constellationShapeFileName ? await getWikiImageUrlAsync(constellationShapeFileName) : undefined;
+
   return (
     <>
       {constellationData && !Array.isArray(constellationData) &&
