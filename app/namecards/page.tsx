@@ -4,8 +4,20 @@ import { Suspense } from "react";
 import { getNamecardCategory } from "./utils";
 import FloatingBackButton from "@/app/ui/floating-back-button";
 import { NameCardListClient } from "./PageComponent";
+import NamecardListPlaceholder from "./namecard-placeholder";
 
-export default async function Page() {
+export default function Page() {
+  return (
+    <>
+      <FloatingBackButton backToHome={true} />
+      <Suspense fallback={<NamecardListPlaceholder />}>
+        <NamecardList />
+      </Suspense>
+    </>
+  );
+}
+
+async function NamecardList() {
   const namecards = await getAllNamecards();
 
   if (!namecards) {
@@ -16,14 +28,6 @@ export default async function Page() {
     return {...namecard, category: getNamecardCategory(namecard)}
   })
 
-  return (
-    <>
-      <FloatingBackButton backToHome={true} />
-      <Suspense fallback={<p className="text-center p-4rem">Loading namecard data...</p>}>
-        {/* Pass the pre-fetched and processed namecardData to the client component */}
-        <NameCardListClient namecards={namecardData} />
-      </Suspense>
-    </>
-  );
+  return <NameCardListClient namecards={namecardData} />;
 }
 
