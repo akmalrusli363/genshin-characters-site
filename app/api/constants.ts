@@ -7,7 +7,7 @@ import CharacterStat from "../data/chara-stat"
 import { RawConstellationData } from "../data/constellations"
 import Namecard from "../data/namecard"
 
-const baseUrl = "https://genshin-db-api.vercel.app/api/v5/"
+const baseUrl = "https://genshin-db-api-fork.vercel.app/api/v5/"
 const charactersUrl = "characters"
 const elementsUrl = "elements"
 const talentsUrl = "talents"

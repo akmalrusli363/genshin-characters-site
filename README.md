@@ -1,6 +1,9 @@
 # Genshin Character Site
 
-A site project to demonstrate Genshin Impact character list, table, and character details using [Next.js](https://nextjs.org), using unofficial Genshin-db API [genshin-db-api.vercel.app](genshin-db-api.vercel.app) as API source data.
+> [!NOTE]
+> Since 7.2, the upstream API, `genshin-db-api.vercel.app` have failed API build. For now, we redirects API upstream paths to forked version of API (`genshin-db-api-fork.vercel.app`) until the author fixed the build.
+
+A site project to demonstrate Genshin Impact character list, table, and character details using [Next.js](https://nextjs.org), using unofficial Genshin-db API [genshin-db-api.vercel.app](genshin-db-api.vercel.app) as API source data (for now redirected to forked version for temporary workaround [genshin-db-api-fork.vercel.app](genshin-db-api-fork.vercel.app) by [@Arthifis](https://github.com/Arthifis/genshin-db-api)).
 
 For reference, you can visit [theBowja/genshin-db-api](https://github.com/theBowja/genshin-db-api) for more detail, or use [genshin-db](https://www.npmjs.com/package/genshin-db) package on your Node.js project for practical usages with built-in functions.
 
